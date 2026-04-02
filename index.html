@@ -292,7 +292,28 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="An elegant Material-Design theme for Hexo"></span>
+            <span id="subtitle" data-typed-text="&lt;div class=&#34;home-intro&#34; style=&#34;max-width:42rem;margin:0 auto;text-align:left;font-size:0.92rem;line-height:1.7;max-height:68vh;overflow-y:auto;padding:0 0.75rem;color:#fff;&#34;&gt;
+&lt;h3 style=&#34;margin:0 0 0.6rem;font-size:1.35rem;font-weight:600;&#34;&gt;关于我&lt;/h3&gt;
+&lt;p style=&#34;margin:0.5rem 0;&#34;&gt;你好，欢迎来到我的技术笔记与生活随想的小角落 👋&lt;/p&gt;
+&lt;p style=&#34;margin:0.5rem 0;&#34;&gt;我是 &lt;strong&gt;Fate&lt;/strong&gt;，一名热爱编程与写作的开发者。目前主要关注技术、全栈开发以及开源工具，偶尔也会分享一些读书心得与效率方法。&lt;/p&gt;
+&lt;p style=&#34;margin:0.5rem 0;&#34;&gt;这个博客是我记录学习、沉淀思考的地方，希望我写下的内容能对你有一点帮助，哪怕只是一个问题的解决思路，或是一份小小的灵感。&lt;/p&gt;
+&lt;h4 style=&#34;margin:1rem 0 0.4rem;font-size:1.05rem;font-weight:600;&#34;&gt;博客内容&lt;/h4&gt;
+&lt;ul style=&#34;margin:0.35rem 0;padding-left:1.25rem;&#34;&gt;
+&lt;li&gt;技术分享：后端、AI等技术的见解&lt;/li&gt;
+&lt;li&gt;工具推荐：提升开发效率的软件、脚本、配置&lt;/li&gt;
+&lt;li&gt;踩坑笔记：那些官方文档里没写的细节&lt;/li&gt;
+&lt;li&gt;生活随笔：读书、摄影、在路上&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 style=&#34;margin:1rem 0 0.4rem;font-size:1.05rem;font-weight:600;&#34;&gt;联系方式&lt;/h4&gt;
+&lt;ul style=&#34;margin:0.35rem 0;padding-left:1.25rem;&#34;&gt;
+&lt;li&gt;GitHub：&lt;a href=&#34;https://github.com/word-white&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34; style=&#34;color:#9ddcff;&#34;&gt;https://github.com/word-white&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;邮箱：&lt;a href=&#34;mailto:liu054213@163.com&#34; style=&#34;color:#9ddcff;&#34;&gt;liu054213@163.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;如果文章对你有帮助，欢迎在评论区交流，或者给我点个 Star ⭐&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr style=&#34;border:none;border-top:1px solid rgba(255,255,255,0.25);margin:1rem 0;&#34;&gt;
+&lt;p style=&#34;margin:0.5rem 0 0;&#34;&gt;&lt;strong&gt;“保持好奇，持续输出。”&lt;/strong&gt;&lt;/p&gt;
+&lt;/div&gt;
+"></span>
           
         </div>
 
@@ -447,7 +468,37 @@
       }
       var text = subtitle.getAttribute('data-typed-text');
       
-        typing(text);
+        jQuery.ajax({
+          type: 'GET',
+          url: '',
+          headers: {},
+          dataType: 'json',
+          success: function(result) {
+            var apiText;
+            if (result) {
+              var keys = ''.split(',');
+              if (result instanceof Array) {
+                result = result[0];
+              }
+              for (const k of keys) {
+                var value = result[k];
+                if (typeof value === 'string') {
+                  apiText = value;
+                  break;
+                } else if (value instanceof Object) {
+                  result = value;
+                }
+              }
+            }
+            apiText ? typing(apiText) : typing(text);
+          },
+          error: function(xhr, status, error) {
+            if (error) {
+              console.error('Failed to request :', error);
+            }
+            typing(text);
+          }
+        })
       
     })(window, document);
   </script>
